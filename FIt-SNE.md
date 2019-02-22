@@ -8,7 +8,7 @@ Clone the [repository](https://github.com/hasselmonians/FIt-SNE) or download the
 
 The code needs to be compiled once. In the terminal, run:
 
-``bash
+```bash
 g++ -std=c++11 -O3  src/sptree.cpp src/tsne.cpp src/nbodyfft.cpp  -o bin/fast_tsne -pthread -lfftw3 -lm
 ```
 
