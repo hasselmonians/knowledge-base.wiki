@@ -44,7 +44,7 @@ You will need both your super user password and your BU/Kerberos password. It wi
 
 ## MacOS
 
-You can use the `scp` method as noted above, but can also use [Fetch[(https://www.bu.edu/tech/support/research/system-usage/getting-started/get-started-file-transfer/) which is provided by BU.
+You can use the `scp` method as noted above, but can also use [Fetch](https://www.bu.edu/tech/support/research/system-usage/getting-started/get-started-file-transfer/) which is provided by BU.
 
 ## Windows
 
