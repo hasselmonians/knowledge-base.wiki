@@ -1,5 +1,3 @@
-# Indexing Data Types
-
 The purpose of this document is to explain indexing in programming languages using Julia as an example
 in order to illustrate the idiosyncracies of MATLAB (and why they are useful and sometimes not).
 
