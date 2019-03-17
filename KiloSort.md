@@ -137,4 +137,4 @@ Kilo-sort can now be used from the cluster. Note that kilo-sort must be installe
 addpath(genpath('/projectnb/hasselmogrp/hoyland/KiloSort2'))
 ```
 
-Kilo-sort is compatile with [RatCatcher](../RatCatcher.md).
+Kilo-sort is compatible with [RatCatcher](../RatCatcher.md).
