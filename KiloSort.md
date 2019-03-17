@@ -45,9 +45,9 @@ Here, `C:\my\github\directory\KiloSort\CUDA` is a proxy for wherever you saved K
 
 ### GNU/Linux & macOS installation
 
-The process is very similar. You will need MATLAB with the required toolboxes, and you will need CUDA. CUDA is an enormous pain. You need to install the correct version for the correct distribution, and if you do not NVIDIA graphics cards, you cannot use it.
+The process is very similar. You will need MATLAB with the required toolboxes, and you will need CUDA, which is an enormous pain. You need to install the correct version for the correct distribution, and if you do not have any NVIDIA graphics cards, you cannot use it.
 
-The compiler is a lot easier though. See my advice [here](https://xolotl.readthedocs.io/en/master/tutorials/start-here/#installing-a-compiler) and for troubleshooting, [here](https://xolotl.readthedocs.io/en/master/how-to/install-configure/#compilers-on-gnulinux).
+Getting the compiler to work with MATLAB is a lot easier though. See my advice [here](https://xolotl.readthedocs.io/en/master/tutorials/start-here/#installing-a-compiler) and for troubleshooting, [here](https://xolotl.readthedocs.io/en/master/how-to/install-configure/#compilers-on-gnulinux).
 
 ## Using kilo-sort via GUI
 
