@@ -229,6 +229,18 @@ for ii = 1:length(compartments)
 end
 ```
 
+### Unpacking a data structure
+If you have a struct or other object with fields that is in a non-scalar array, you can unpack those into variables by using left-hand-side `[]`-notation.
+
+```matlab
+% a very contrived struct
+a = struct('b', {1,2,3})
+% unpack into three variables (each 1x1 doubles)
+[b1, b2, b3] = a.b
+```
+
+If instead you have a scalar object with many fields (such as a struct that contains options to pass to a function), you should use the `struct2vec` function instead.
+
 ## Conclusion
 
 MATLAB has very powerful tools for matrix mathematics. Use `()`-notation on
