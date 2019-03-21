@@ -174,11 +174,60 @@ for ii = 1:myCellArray
 end
 ```
 
-In Julia, any manipulations can be defined on any type of array,
-via a process called "multiple dispatch", where the types of arguments of functions are determined when the function is
-called, resulting in behavior that can be tailored to the inputs. For example, one could define a new method of the
-`+` function that adds amounts in dollars and cents by defining a `USD` type that works basically like a floating point
-number but prints with a dollar sign and two decimal places, among other features.
+### Collecting in arrays
+
+If you have a non-numeric, non-character type, such as a `struct` with some properties, and you want to acquire a vector or matrix of the properties contained within, you can "collect" the properties using `[]`- or `{}`-collection.
+
+If you want to collect the properties in a numerical or character array, use `[]`-collection. If instead you need the properties to be in a cell array, you should use `{}`-collection.
+
+```matlab
+% dir gets information about the files and folders in your current directory
+% it returns a struct array
+mydir = dir();
+```
+`[]`-collection is great for collecting numbers, but not so much for string often-times
+
+```matlab
+% collect filenames in a character vector
+names = [mydir.name]
+```
+returns something that looks like
+
+```matlab
+'...BandwidthEstimatorFIt-SNEMLE-time-courseMyDocumentsNEURONRatCatchercpplabhasselmo-tracking'
+```
+In comparison, `{}`-indexing yields
+
+```matlab
+name =
+
+  1×10 cell array
+
+    {'.'}    {'..'}    {'BandwidthEstima…'}    {'FIt-SNE'}    {'MLE-time-course'}    {'MyDocuments'}    {'NEURON'}    {'RatCatcher'}    {'cpplab'}    {'hasselmo-tracking'}
+```
+
+This _only_ produces `1 x n` vectors. If you want to maintain some sort of multi-dimensional shape, you will need to `reshape`.
+
+This can be powerful syntax. Consider the situation where you want to find all the folders but _not_ any files. The `1 x 1` logical property `isdir` of the struct returned by `dir` can help us. In fact, we can perform logical indexing with it if we collect first.
+
+```matlab
+dirinfo = dir();
+dirinfo(~[dirinfo.isdir]) = [];
+```
+### `()`-interpolation for classes and structures
+Say you have a data structure which has many properties. You want to do something for each one of those properties. You need to access data stored in the structure by iterating over a list of its fields.
+
+If we had a neuronal network model in the form of a `xolotl` object `x` with a list of compartments as a cell array, we could operate over each of those fields using dot-notation where instead of writing out each field name, we perform a loop in which we force MATLAB to treat `('some_character_vector')` as a valid field of a data structure. Here is a concrete example, where we want to call the `add` function of each `compartment` with some arbitrary arguments.
+
+```matlab
+x; % xolotl object
+% get a cell array of the compartment names
+compartments = x.find('compartment');
+% iterate over these and interpolate
+for ii = 1:length(compartments)
+    x.(compartments{ii}).add(...);
+end
+```
 
 ## Conclusion
 
