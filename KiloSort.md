@@ -8,7 +8,7 @@ GPU acceleration comes from NVIDIA's proprietary CUDA system. If you do not have
 
 1. Install MATLAB R2018a or later. It is inadvisable to use earlier versions, though may still be possible. You need the Parallel Computing and Signal Processing toolboxes.
 
-2. Install CUDA 9.0 from [here](https://developer.nvidia.com/cuda-90-download-archive). Do _not_ install any other versions. If you are using an older version of MATLAB, you may need an older version of CUDA.
+2. Install CUDA 9.0 from [here](https://developer.nvidia.com/cuda-90-download-archive). Do _not_ install any other versions. If you are using an older version of MATLAB, you may need an older version of CUDA. If you are using a newer version of MATLAB, you need a newer version of CUDA too. Check [here](https://www.mathworks.com/help/parallel-computing/gpu-support-by-release.html).
 
 3. Install Visual Studio 2013 Community from [here](https://www.visualstudio.com/vs/older-downloads/). You should do this after MATLAB is installed.
 
@@ -48,6 +48,8 @@ Here, `C:\my\github\directory\KiloSort\CUDA` is a proxy for wherever you saved K
 The process is very similar. You will need MATLAB with the required toolboxes, and you will need CUDA, which is an enormous pain. You need to install the correct version for the correct distribution, and if you do not have any NVIDIA graphics cards, you cannot use it.
 
 Getting the compiler to work with MATLAB is a lot easier though. See my advice [here](https://xolotl.readthedocs.io/en/master/tutorials/start-here/#installing-a-compiler) and for troubleshooting, [here](https://xolotl.readthedocs.io/en/master/how-to/install-configure/#compilers-on-gnulinux).
+
+If you want GPU acceleration (which I think is mandatory right now), you need CUDA. Check [here](https://www.mathworks.com/help/parallel-computing/gpu-support-by-release.html) to see which version is compatible with your version of MATLAB.
 
 ## Using kilo-sort via GUI
 
