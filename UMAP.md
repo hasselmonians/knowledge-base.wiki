@@ -43,6 +43,9 @@ To use UMAP in MATLAB, you need to do the following:
 4. Install [umap-matlab-wrapper](https://github.com/sg-s/umap-matlab-wrapper)
 5. Run `conda.init` to configure `condalab` in MATLAB
 
+These instructions assume that you are using Anaconda to manage your Python installation.
+If you are not, you can use `pip` or some other tool.
+
 ## Using UMAP in MATLAB
 
 ```matlab
