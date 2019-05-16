@@ -17,13 +17,6 @@ t-SNE and UMAP both reflect the underlying structure at a more accurate level.
 However, t-SNE is stochastic, and therefore adding new data to the dimensionally-reduced
 representation requires recomputing everything. This is not a problem with UMAP.
 
-![](gfx/umap-fig-2.png)
-
-When subsets of the data are taken, UMAP also more faithfully maintains the same
-representation, indicating the stability and veracity of its depiction.
-
-![](gfx/umap-fig-4.png)
-
 ## Why UMAP?
 
 UMAP is better in basically every way.
@@ -31,6 +24,13 @@ UMAP is better in basically every way.
 Here is a comparison of UMAP to t-SNE and PCA.
 You can see in the archetypical MNIST handwriting recognition task,
 that t-SNE and UMAP perform very well, and PCA does not.
+
+![](gfx/umap-fig-2.png)
+
+When subsets of the data are taken, UMAP also more faithfully maintains the same
+representation, indicating the stability and veracity of its depiction.
+
+![](gfx/umap-fig-4.png)
 
 ## Installing UMAP in MATLAB
 
