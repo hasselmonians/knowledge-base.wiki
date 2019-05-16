@@ -40,7 +40,8 @@ To use UMAP in MATLAB, you need to do the following:
 1. Install UMAP using `conda install -c conda-forge umap-learn`
 2. Install `h5py` using `conda install h5py`
 3. Install [condalab](https://github.com/sg-s/condalab)
-4. Run `conda.init` to configure `condalab` in MATLAB
+4. Install [umap-matlab-wrapper](https://github.com/sg-s/umap-matlab-wrapper)
+5. Run `conda.init` to configure `condalab` in MATLAB
 
 ## Using UMAP in MATLAB
 
