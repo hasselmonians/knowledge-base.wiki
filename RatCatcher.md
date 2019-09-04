@@ -1,11 +1,15 @@
 # RatCatcher
-A general utility for parsing data and passing to analysis scripts.
+A general utility for parsing data and passing it to analysis scripts. 
 
-In its simplest form, `RatCatcher` is an uncomplicated class that contains all the relevant information to find data on the cluster and produce batch files. You can use it to create a batch script that can be run on a high-performance computing cluster from your raw data and a custom analysis function, and then gather your data into a table afterwards.
+### Simple explanation
+Simply put, `RatCatcher` allows you to run an analysis function over a large number of data files and then gather the data afterwards. The setup and gathering is done on a local computer, the actual computation is done on a high-performance computing cluster. `RatCatcher` handles organizing the data and setting up the cluster to run your code.
 
 It is agnostic to the format of the data, and to the type of analysis performed,
 so that `RatCatcher` can be used to perform any number of analyses on any type of data.
 `RatCatcher` scales well with increasing numbers of data files.
+
+### Detailed explanation
+`RatCatcher` is an uncomplicated class that contains all the relevant information to find data on the cluster and produce batch files. You can use it to create a batch script that can be run on a high-performance computing cluster from your raw data and a custom analysis function, and then gather your data into a table afterwards.
 
 ## How do I install it?
 The best way is to clone the repository, or to download and unzip. Then, just add it to your MATLAB path. It is dependent on [`mtools`](https://github.com/sg-s/srinivas.gs_mtools).
@@ -15,7 +19,7 @@ The best way is to clone the repository, or to download and unzip. Then, just ad
 In this example, we will load up MATLAB on our local computer,
 and tell `RatCatcher` to collect from Caitlin's "A" and "B" data sets,
 and perform the "Bandwidth Estimator" analysis.
-On the cluster, we will run the auto-generated script, 
+On the cluster, we will run the auto-generated script,
 then back in MATLAB on our local computer, we will gather the data into a table.
 
 Create the `RatCatcher` object.
@@ -24,8 +28,8 @@ At minimum, the following fields need to be filled out.
 ```matlab
 r             = RatCatcher;
 r.expID       = {'Caitlin', 'A'; 'Caitlin', 'B'};
-r.remotepath  = '/projectnb/mypath2folder/cluster';
-r.localpath   = '/mnt/mypath2folder/cluster';
+r.remotepath  = '/projectnb/mypath2folder/cluster'; % where files will be created on the cluster
+r.localpath   = '/mnt/mypath2folder/cluster'; % where files will be created locally/on the cluster
 r.protocol    = 'BandwidthEstimator';
 ```
 
@@ -42,6 +46,7 @@ Go onto the cluster and submit the script.
 ssh username@foo.bar
 cd /projectnb/mypath2folder/cluster
 qsub Caitlin-A-Caitlin-B-BandwidthEstimator.sh
+exit
 ```
 
 Wait until the run has completed, then
@@ -52,7 +57,7 @@ dataTable = r.stitch(dataTable);
 ```
 
 This will gather the data into a `table` in MATLAB on your local computer.
-`stitch`ing appends the full path of the raw data.
+`stitch`ing appends the full path of the raw data, so you will always know where your results came from.
 
 ## What does RatCatcher actually do?
 
@@ -60,13 +65,13 @@ Behind-the-scenes, this is how `RatCatcher` works:
 
 1. It finds the data specified by the object's properties using the `parse` function.
 2. Then, it stores the filenames to the data in `filenames.txt`, and the file codes in `filecodes.csv`. The actual names of the file is a bit longer, incorporating the experimental ID, and the protocol, but each file will begin with `filenames` or `filecodes` respectively.
-3. In addition, a batch script is created.
+3. It creates a shell script called the batch script, that tells the cluster what to do.
 
-The batch script is a shell script that specifies options to the job scheduler ([SGE](https://www.bu.edu/tech/support/research/system-usage/running-jobs/submitting-jobs/)) on the cluster.
+The batch script is a shell script that specifies options to the job scheduler ([SGE](https://www.bu.edu/tech/support/research/system-usage/running-jobs/submitting-jobs/)) on the cluster. It tells the cluster how many compute notes to allocate, and what commands to run. It starts up a `MATLAB` instance, and runs a function called the batch function after loading each data file.
 
 The `batchify` function also fills out several details, such as the name of the job. The most important
 job of the batch script is to tell the cluster to run MATLAB and a function called the batch function.
-This is a MATLAB function with the following form:
+This is a MATLAB function with the following function signature:
 
 ```matlab
 function batchFunction(index, location, batchname, outfile, test)
@@ -90,7 +95,7 @@ dataTable = r.gather();
 
 ## Class properties
 
-`filenames` will be set automatically when you run `batchify`, though you can also generate your own with the static `build` function.
+`filenames` will be set automatically when you run `batchify` or `validate`, though you can also generate your own with the static `build` function.
 If `expID` is a row vector cell array, then `filenames` is a column vector cell array of full file paths to the raw data.
 If `expID` is a matrix cell array, then `filenames` is a column vector cell array of column vector cell arrays of full file paths to the raw data.
 This allows for easier separation of data and processed results into chunks.
@@ -176,7 +181,7 @@ Set up your `RatCatcher` object.
 
 ```matlab
 r = RatCatcher;
-r.expID         = {};
+r.expID         = 'something';
 r.protocol      = 'BandwidthEstimator';
 r.remotepath    = '/projectnb/mypath2folder/cluster';
 r.localpath     = '/mnt/mypath2folder/cluster';
@@ -189,8 +194,12 @@ Then, batch your files. They will end up in `r.localpath`.
 r.batchify();
 ```
 
+What if you don't know your `expID`? The experiment ID is a shortcut. Every project and person has a different way of organizing their data, so the experiment ID provides a way of specifying what arbitrary set of steps `RatCatcher` needs to take to find and organize your data. Basically, it tells `RatCatcher` where to look for the list of filenames and filecodes. This needs to be written into `RatCatcher`. Add a new experimenter name to the `parse_core` function (inside `parse`) switch/case statement that expresses what to do to find the correct data, given an experimenter name.
+
+Don't have time for that? Just override the defaults. You can pass any cell array of filenames to `RatCatcher` and it will use them instead. You can use the `getFileNames` function to generate this list as well.
+
 ```matlab
-filenames = RatCatcher.getFileNames(identifiers, filesig, masterpath);
+r.filenames = RatCatcher.getFileNames(identifiers, filesig, masterpath);
 ```
 
 The `identifiers` is very much like `expID` except that it contains only the discrete filenames.
@@ -202,14 +211,6 @@ filesig = fullpath('**', '*.plx')
 ```
 
 would find all files in the directory `identifiers` and subdirectories that are Plexon (`.plx`) files.
-
-### Customizing parsing the raw data
-
-The function `parse` performs a different operation based on who the experimenter (and alphanumeric code) is. If you are not built into the `RatCatcher` ecosystem yet, it is important to tell `parse` what to do with you. You can do this one of three ways:
-
-1. If you are a part of the Hasselmo, Howard, or Eichenbaum labs, send me an email. You know who I am.
-2. Generate a cell array of `filenames` and a list of `filecodes` by yourself and update the default (empty) properties in your `RatCatcher` object.
-3. Add a new experimenter name to the `parse_core` function (inside `parse`) switch/case statement that expresses what to do to find the correct data, given an experimenter name.
 
 ### Customizing your batching
 
@@ -274,6 +275,8 @@ They will be replaced with actual parameters during the batching process.
 * `NUM_FILES` is automatically determined
 * `ARGUMENT` is more of a special case
 
+Generally, the `ARGUMENT` takes the form of a shell command that creates a `MATLAB` instance, and runs the batch function with some arguments, then closes the instance.
+
 ### Customizing your batch function
 
 The prototypical batch function has the following functional call:
@@ -286,7 +289,7 @@ batchFunction(index, batchname, location, outfile, test)
 * `batchname` is, unsurprisingly, the `batchname` determined as above
 * `location` is automatically set to the `remotepath` property of `RatCatcher`
 * `outfile` is the name of the output file, also automatically determined
-* `test` is a logical flag
+* `test` is a logical flag that is entirely optional but useful for debugging the function locally
 
 The batch function can be _any_ function that has these arguments in this order.
 It does not necessarily even have to be a MATLAB function either, if a custom batch script is used.
@@ -295,17 +298,26 @@ It does not necessarily even have to be a MATLAB function either, if a custom ba
 
 ### Customizing your protocol
 
-A "protocol" is some process that operates on your data to get useful results. If this is computationally expensive and needs to happen on a lot of data, it's best to run it on a high-performance computing cluster. So far, the only complete `RatCatcher`-compatible analysis is called [BandwidthEstimator](https://github.com/hasselmonians/BandwidthEstimator).
+A "protocol" is some process that operates on your data to get useful results.
+If this is computationally expensive and needs to happen on a lot of data,
+it's best to run it on a high-performance computing cluster.
+
+Currently, the following protocols exist for `RatCatcher`:
+
+* [LNLModel](https://github.com/hasselmonians/ln-model-of-mec-neurons)
+* [CellSorter](https://github.com/hasselmonians/CellSorter)
+* [BandwidthEstimator](https://github.com/hasselmonians/BandwidthEstimator)
+* [KiloPlex](https://github.com/hasselmonians/KiloPlex)
 
 The only requirement is that your analysis have a _batch function_ defined for it. It finds it by looking at:
 
 ```matlab
 path2BatchFunction = which([r.protocol '.batchFunction']);
 ```
-so it's best if the batch function is a static method of a class, or part of a package.
-See below for more details.
+so it's best if the batch function is a static method of a class, or part of a package. It should be on your `MATLAB` path.
+For example, the `CellSorter` batch function lives in `./CellSorter/@CellSorter/batchFunction.m`.
 
-You can also provide the path to a custom batch script by filling out the `batchfuncpath` property of the `RatCatcher` object.
+You can also provide the path to a custom batch script by filling out the `batchfuncpath` property of the `RatCatcher` object. If you fill out this property before running `validate` or `batchify`, you will override the defaults and use your custom `batchfuncpath`.
 
 ## Running your scripts
 
@@ -323,6 +335,12 @@ This script is a template that `batchify` fills in with the correct values.
 It requires 16 cores on the cluster, creates a log file and error file,
 sets the name of the project, limits to a 24-hour run,
 and then runs MATLAB from the command line.
+
+You can specify your own batch script by overriding the default before running `validate` or `batchify`:
+
+```matlab
+r.batchscriptpath = '/path/to/batch/script/';
+```
 
 ### Generating multiple scripts
 
@@ -351,7 +369,7 @@ dataTable = r.stitch(dataTable);
 
 You can go from a saved `dataTable` to an analysis object and the `Session` object
 (from [`CMBHOME`](https://github.com/hasselmonians/CMBHOME))
-by using the `extract` function.
+by using the `extract` function. For example:
 
 ```matlab
 [best, root] = RatCatcher.extract(dataTable, index, 'BandwidthEstimator');
