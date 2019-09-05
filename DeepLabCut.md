@@ -7,8 +7,8 @@
 You can use DLC on the shared computing cluster (SCC) by [logging in](https://www.bu.edu/tech/support/research/system-usage/using-scc/access-security/) and using the following shell commands.
 
 ```bash
-$ qrsh -l gpus=0.5 -l gpu_c=3.5 -pe omp 2
-$ ssc-centos7
+$ qrsh -l gpus=0.25 -l gpu_c=3.5 -pe omp 4
+$ scc-centos7
 $ module load python3/3.6.5
 $ module load tensorflow/r1.12
 $ module load cuda/9.0
