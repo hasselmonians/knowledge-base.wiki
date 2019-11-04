@@ -8,10 +8,9 @@ You can use DLC on the shared computing cluster (SCC) by [logging in](https://ww
 
 ```bash
 $ qrsh -l gpus=0.25 -l gpu_c=3.5 -pe omp 4
-$ scc-centos7
-$ module load python3/3.6.5
-$ module load tensorflow/r1.12
-$ module load cuda/9.0
+$ module load python3/3.6.9
+$ module load tensorflow/1.31.1
+$ module load cuda/10.0
 $ pip install --user wxPython
 $ pip install --user deeplabcut
 ```
