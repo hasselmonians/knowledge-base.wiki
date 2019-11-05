@@ -8,32 +8,23 @@ You can use DLC on the shared computing cluster (SCC) by [logging in](https://ww
 
 ```bash
 $ qrsh -l gpus=0.25 -l gpu_c=3.5 -pe omp 4
-$ module load python3/3.6.9
-$ module load tensorflow/1.31.1
-$ module load cuda/10.0
-$ pip install --user wxPython
-$ pip install --user deeplabcut
+$ module load miniconda/4.7.5
+$ module load tensorflow/1.13.1
+$ module load deeplabcut/2.0.8
 ```
-
 Then you can run your python script normally (e.g. `import deeplabcut as dlc` etc.)
-
-You can ignore all ALSA warnings/errors. They refer to sound drivers not installed on the SCC. You should also be able to use Anaconda to install if you prefer (not recommended by SCC technical staff). If `TensorFlow r1.12` doesn't work, you can also install older versions with the `--user` flag.
-
-### Using Anaconda
-
-If you want to use conda to manage your installation:
-
-```bash
-$ module load anaconda3
-```
 
 Make sure to have a `~/.condarc` file that contains:
 
 ```
 ####
-envs_dirs:
-        - /projectnb/hasselmogrp/username/.conda/envs
-pkgs_dirs:
-        - /projectnb/hasselmogrp/username/.conda/pkgs
+        envs_dirs:
+        - /projectnb/your_project/your_loginname/.conda/envs
+        - ~/.conda/envs
+        pkgs_dirs:
+        - /projectnb/your_project/your_loginname/.conda/pkgs
+        - ~/.conda/pkgs
+        env_prompt: ({name})
+
 ####
 ```
