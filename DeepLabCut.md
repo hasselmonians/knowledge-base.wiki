@@ -19,10 +19,10 @@ Make sure to have a `~/.condarc` file that contains:
 ```
 ####
         envs_dirs:
-        - /projectnb/your_project/your_loginname/.conda/envs
+        - /projectnb/hasselmogrp/your_loginname/.conda/envs
         - ~/.conda/envs
         pkgs_dirs:
-        - /projectnb/your_project/your_loginname/.conda/pkgs
+        - /projectnb/hasselmogrp/your_loginname/.conda/pkgs
         - ~/.conda/pkgs
         env_prompt: ({name})
 
