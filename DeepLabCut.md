@@ -8,9 +8,8 @@ You can use DLC on the shared computing cluster (SCC) by [logging in](https://ww
 
 ```bash
 $ qrsh -l gpus=1 -l gpu_c=3.5
-$ module load miniconda/4.7.5
-$ module load tensorflow/1.13.1
-$ module load deeplabcut/2.0.8
+$ module load anaconda
+$ conda activate /projectnb/hasselmogrp/deeplabcut
 ```
 Then you can run your python script normally (e.g. `import deeplabcut as dlc` etc.)
 
@@ -27,4 +26,11 @@ Make sure to have a `~/.condarc` file that contains:
         env_prompt: ({name})
 
 ####
+```
+
+If you need to make modifications to your `conda` environment, you should copy the DeepLabCut environment
+to your own directory, and then make the edits you need.
+
+```bash
+$ cp -r /projectnb/hasselmogrp/deeplabcut /projectnb/hasselmogrp/YOUR_DIRECTORY
 ```
