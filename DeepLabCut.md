@@ -9,6 +9,7 @@ You can use DLC on the shared computing cluster (SCC) by [logging in](https://ww
 ```bash
 $ qrsh -l gpus=1 -l gpu_c=3.5
 $ module load anaconda
+$ module load tensorflow/1.13.1
 $ conda activate /projectnb/hasselmogrp/deeplabcut
 ```
 Then you can run your python script normally (e.g. `import deeplabcut as dlc` etc.)
