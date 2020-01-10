@@ -34,11 +34,11 @@ pdflib.header();
 figure;
 plot(1:10, rand(10));
 
-figlib.pretty()
-figlib.tight()
+figlib.pretty();
+figlib.tight();
 
-pdflib.snap
-delete(gcf)
+pdflib.snap();
+delete(gcf);
 
 % and then somewhere at the bottom something like this:
 
@@ -51,8 +51,8 @@ The `header` and `footer` set up the correct options for publishing.
 There are a host of markup options you can use in MATLAB that you can see
 [here](https://github.com/alec-hoyland/awesome-matlab-notebook/blob/master/README.m#L107).
 
-When a figure is produced, it is important to use `pdflib.snap` afterwards
-and then `delete` the figure if you aren't ready to publish.
+When a figure is produced, it is important to use `pdflib.snap()` afterwards
+and then `delete()` the figure if you aren't ready to publish.
 
 ## Changing the stylesheet
 The stylesheet is a pretty good general format,
@@ -64,7 +64,7 @@ but you will want to change the "title" and "author" lines to reflect your own t
 ```
 
 ## Publishing your document
-When you are ready to publish, first commit all changed (if you're in a git repository),
+When you are ready to publish, first commit all changes (if you're in a [git repository](../Git.md)),
 and then type
 
 ```matlab
