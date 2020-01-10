@@ -136,7 +136,7 @@ mexGPUall
 Kilo-sort can now be used from the cluster. Note that kilo-sort must be installed somewhere on the cluster. There is an up-to-date version which can be added with
 
 ```matlab
-addpath(genpath('/projectnb/hasselmogrp/hoyland/KiloSort2'))
+addpath(genpath('/projectnb/hasselmogrp/ahoyland/KiloSort2'))
 ```
 
 Kilo-sort is compatible with [RatCatcher](../RatCatcher.md).
