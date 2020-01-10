@@ -15,35 +15,37 @@ You need to sign in using your Boston University login and password (single-sign
 
 ## Using the Zoom software in the Eichenbaum Colloquium Room
 
+### Desktop
+
 The best way to use the Zoom software in the Eichenbaum Colloquium Room
 is to use Zoom via the built-in desktop computer.
 
-To do this:
+The meeting should be scheduled in advance
+with the moderator credentials used as the host.
 
-* Open the Zoom Client
-* Log in using the Single-Sign-On/SSO option (using your BU credentials)
-* Begin the Zoom meeting
-* Switch the video to the correct channel (one of the "USB devices")
-* Begin the screen sharing
+Then, when it is time to begin the meeting:
 
-To use another computer for screen sharing still requires the built-in desktop.
-In this situation, the laptop should *not* be connected to the built-in desktop.
-Instead, it should only be used for screen sharing.
-This means that the laptop must also be logged into Zoom
-and the host (viz. the moderator or lectern desktop) should begin screen sharing.
+* Setup the lectern desktop by powering it on and configuring the cameras.
+The rear cameras should be used with the 3rd preset.
+The microphones should already be configured.
+* Log into Zoom on the lectern desktop.
+Joe Walker's credentials should permit easy login.
+* From the moderator laptop, log into Zoom and begin the meeting.
+* Join the meeting from the lectern desktop.
+* Screen-share from the lectern desktop.
 
-> The lectern laptop should be muted and silenced.
+### Laptop
 
-In this situation, the co-hosts should be the lectern desktop
-and the moderator in the audience.
+When it is time to begin the meeting:
 
-## Suggestions from the Zoom test meeting
-
-* Set up a podium (or omnidirectional) microphone for audience members to ask questions
-* Use a virtual pointer so that Zoom participants can see what the speaker is pointing to
-
-## Problems that need solving
-
-* Preventing feedback from the microphone setup
-* Reducing the amount that Zoom draws on the screen during presentations
-* Consider obtaining a "csnguest" email that can access Zoom; the "csnadmin" email is off-limits.
+* Setup the lectern desktop by powering it on and configuring the cameras.
+The rear cameras should be used with the 3rd preset.
+The microphones should already be configured.
+* Log into Zoom on the lectern desktop.
+Joe Walker's credentials should permit easy login.
+* From the moderator laptop, log into Zoom and begin the meeting.
+* Join the meeting from the lectern desktop.
+* Log into Zoom on the speaker laptop using `csnguest` credentials.
+* Join the meeting from the speaker laptop.
+* Mute and do not display video from the speaker laptop.
+* Screen-share from the speaker laptop.
