@@ -483,6 +483,28 @@ end
 ```
 If this function exists, all future instantiated `RatCatcher` objects will have these properties set. If you don't want to set a property, set it to `[]` instead.
 
+## Using RatCatcher with SCC OnDemand
+
+Using `RatCatcher` with [SCC OnDemand](../SCC-OnDemand.md) is easy.
+
+First, make sure that `RatCatcher` is on your MATLAB path while on the cluster.
+One way to do this is the following:
+
+```matlab
+addpath('/projectnb/hasselmogrp/ahoyland/RatCatcher')
+```
+
+Then, you can use `RatCatcher` normally.
+Since your MATLAB session is running interactively from a cluster node,
+`r.localpath` is the same as `r.remotepath`.
+When filling out the initial properties of your `RatCatcher` object,
+simply fill out `r.remotepath` first and set `r.localpath` equal to it.
+
+```matlab
+r.remotepath = 'myclusterpath';
+r.localpath = r.remotepath;
+```
+
 ## License Information
 
 `RatCatcher` is written by Alec Hoyland and is released under the GNU General Public License 3.0. The `natsort` functions were written by Stephen Cobeldick (c) 2018. `mtools` were written and/or archived by [sg-s](https://github.com/sg-s).
