@@ -513,7 +513,7 @@ If this function exists, all future instantiated `RatCatcher` objects will have 
 
 ## Using RatCatcher with SCC OnDemand
 
-Using `RatCatcher` with [SCC OnDemand](../SCC-OnDemand.md) is easy.
+Using `RatCatcher` with [SCC OnDemand](../wiki/SCC-OnDemand.md) is easy.
 
 First, make sure that `RatCatcher` is on your MATLAB path while on the cluster.
 One way to do this is the following:
