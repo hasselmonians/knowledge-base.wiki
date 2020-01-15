@@ -1,6 +1,6 @@
 # Connect to the SCC
 You can use the secure shell protocol (SSH) to connect to the shared computing cluster and remote file storage.
-You can also connect via the browser using [SCC OnDemand](SSC-OnDemand). 
+You can also connect via the browser using [SCC OnDemand](../wiki/SSC-OnDemand). 
 
 ## GNU/Linux & macOS
 
