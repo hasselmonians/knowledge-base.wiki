@@ -384,7 +384,7 @@ Currently, the following protocols exist for `RatCatcher`:
 * [BandwidthEstimator](https://github.com/hasselmonians/BandwidthEstimator)
 * [KiloPlex](https://github.com/hasselmonians/KiloPlex)
 * [LNLModel](https://github.com/hasselmonians/ln-model-of-mec-neurons)
-* [NeuralDecoder]((https://github.com/hasselmonians/neural-decoder)
+* [NeuralDecoder](https://github.com/hasselmonians/neural-decoder)
 
 The only requirement is that your analysis have a _batch function_ defined for it. It finds it by looking at:
 
