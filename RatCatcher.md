@@ -141,15 +141,10 @@ The batch script is a shell script that specifies options to the job scheduler (
 
 The `batchify` function also fills out several details, such as the name of the job. The most important
 job of the batch script is to tell the cluster to run MATLAB and a function called the batch function.
-This is a MATLAB function with the following form:
+This is a MATLAB function that performs the requisite analysis.
 
-```matlab
-function batchFunction(index, location, batchname, outfile, test)
-  ...
-end
-```
-
-Then, you can run the script on the cluster by submitting it using `qsub`.
+Then, you can run the batch script on the cluster by submitting it using `qsub`.
+It will evaluate the batch function over all specified files.
 
 ```bash
 # on the cluster
@@ -206,30 +201,87 @@ The `localpath` field contains the absolute path to where the batch files should
 ### Mode
 
 Another important property is `mode`.
-The mode can be set to one of three values.
+The mode can be set to one of three values: `'array'`, `'parallel'`, or `'singular'`.
+
+You can set the mode by change the `mode` property:
+
+```MATLAB
+% set the mode to 'array' (or 'parallel', or 'singular')
+r.mode = 'array';
+```
+
+### Array jobs
 
 In the default `'array'` mode, `RatCatcher` will generate an array job on the cluster,
 which will use many nodes in parallel.
 This can be combined with parallelism inside of the batch function,
 so single-threaded and multi-threaded jobs can be performed many times faster.
 
+The form for the batch function is:
+
+```matlab
+function batchFunction(index, location, batchname, outfile, test)
+  ...
+end
+```
+
+### Parallel jobs
+
 In `'parallel'` mode, `RatCatcher` partitions the array job out,
 so that each node is multi-threaded, and each thread is handling a different input file.
 This is *very* fast, usually around 200x faster than non-array, non-parallel jobs at least,
 but the batch function can be difficult to code.
 
+`RatCatcher` can take advantage of parallel processing to speed up analyses for large datasets.
+For costly analyses, this can dramatically speed up run-time,
+since the cluster will use more cores at once, though still one per data file.
+
+The `nbins` property is automatically set, but can be manually set or changed as well.
+For many files but not very time-consuming analysis, it is better to set the `nbins` property
+to be small, to limit the number of times `MATLAB` is opened on compute nodes.
+By default, the `nbins` property is set to optimally use the cluster,
+though the assumptions of optimality are not valid if each analysis takes less than two hours.
+
+In `'parallel'` mode, `RatCatcher` will expect the batch function to run in parallel.
+A parallelized batch function has the following function signature:
+
+```matlab
+function batchFunction(bin_id, bin_total, location, batchname, outfile, test)
+```
+
+The `batchify` function will automatically set up the correct arguments for you.
+Inside your function, however, you must call the `getParallelOptions` function,
+
+```matlab
+[bin_start, bin_finish] = RatCatcher.getParallelOptions(bin_id, bin_total, location, batchname)
+```
+
+and run your code inside of a `parfor` loop, e.g.
+
+```matlab
+parfor ii = bin_start:bin_finish
+  [filename, filecode] = RatCatcher.read(ii, location, batchname);
+  % do important calculations here
+  % then save your outfile
+  save(outfile, 'VariableName')
+end
+```
+
+
+### Singular jobs
+
 Finally, you can run `RatCatcher` in `'singular'` mode.
-Actually, you can name this mode whatever you want, because `RatCatcher` defaults to it
-if it's unsure what you want.
 `'singular'` mode doesn't set up an array job, nor does it automatically use parallelism.
 This mode is useful when the analysis you're doing is very lightweight
 and spawning many jobs (and loading up MATLAB hundreds of times) would take longer
 than just iterating through a loop (perhaps even in parallel).
 
-You can set the mode by:
+The form of the batch function is
 
 ```MATLAB
-r.mode = 'array';
+function batchFunction(location, batchname, outfile, test)
+  ...
+end
 ```
 
 ### Other properties
@@ -416,7 +468,9 @@ Currently, the following protocols exist for `RatCatcher`:
 * [CellSorter](https://github.com/hasselmonians/CellSorter)
 * [BandwidthEstimator](https://github.com/hasselmonians/BandwidthEstimator)
 * [KiloPlex](https://github.com/hasselmonians/KiloPlex)
+* [LightDark](https://github.com/hasselmonians/grid-cell-spiking)
 * [LNLModel](https://github.com/hasselmonians/ln-model-of-mec-neurons)
+* [NeuralDecoder](https://github.com/hasselmonians/NeuralDecoder)
 
 The only requirement is that your analysis have a _batch function_ defined for it. It finds it by looking at:
 
@@ -468,48 +522,6 @@ The paths to the raw data can be stitched onto the data table, for easy referenc
 data_table = r.stitch(data_table);
 ```
 
-## Using `parallel` mode
-
-`RatCatcher` can take advantage of parallel processing to speed up analyses for large datasets.
-For costly analyses, this can dramatically speed up run-time,
-since the cluster will use more cores at once, though still one per data file.
-To use this feature, you must set the `parallel` flag to `true`.
-
-```matlab
-r.parallel = true;
-```
-
-The `nbins` property is automatically set, but can be manually set or changed as well.
-For many files but not very time-consuming analysis, it is better to set the `nbins` property
-to be small, to limit the number of times `MATLAB` is opened on compute nodes.
-By default, the `nbins` property is set to optimally use the cluster,
-though the assumptions of optimality are not valid if each analysis takes less than two hours.
-
-In `parallel` mode, `RatCatcher` will expect the batch function to run in parallel.
-A parallelized batch function has the following function signature:
-
-```matlab
-function batchFunction(bin_id, bin_total, location, batchname, outfile, test)
-```
-
-The `batchify` function will automatically set up the correct arguments for you.
-Inside your function, however, you must call the `getParallelOptions` function,
-
-```matlab
-[bin_start, bin_finish] = RatCatcher.getParallelOptions(bin_id, bin_total, location, batchname)
-```
-
-and run your code inside of a `parfor` loop, e.g.
-
-```matlab
-parfor ii = bin_start:bin_finish
-  [filename, filecode] = RatCatcher.read(ii, location, batchname);
-  % do important calculations here
-  % then save your outfile
-  save(outfile, 'VariableName')
-end
-```
-
 ## Extra features
 
 `RatCatcher` also provides tools for wrangling data.
@@ -533,6 +545,10 @@ Furthermore, you can use `RatCatcher.getFileNames()` and `RatCatcher.wrangle()`
 to gather lists of file names and file codes
 and to sequentially load files to build `filenames.txt` and `filecodes.csv`
 metadata files.
+
+The `sort` function can be used to organize your `filenames` and `filecodes` alphabetically.
+Batch functions can take advantage of this organization by iterating over `filecodes`
+associated with a given filename without having to reload the same raw data file.
 
 ## Setting a preference file
 
