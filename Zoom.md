@@ -4,6 +4,7 @@ Zoom meetings provide a robust platform for online collaboration and meetings,
 paired with full video and audio conferencing capabilities with content sharing and cloud recording.
 
 The Zoom Client software is available on Windows, macOS, and many Linux distributions.
+Zoom also works via the browser on Firefox and Chrome/Chromium. It does *not* screen-share on Safari.
 
 Official BU documentation can be seen at https://www.bu.edu/tech/services/cccs/conf/online/zoom/
 
