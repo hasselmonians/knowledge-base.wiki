@@ -34,6 +34,7 @@ The rear cameras should be used with the 3rd preset.
 The microphones should already be configured.
 * Join the meeting form the lectern desktop.
 * Screen-share from the lectern desktop.
+* Unmute the lectern desktop.
 
 Only one Zoom account should be needed for use by the moderator to start the meeting.
 
@@ -49,5 +50,6 @@ The microphones should already be configured.
 * Join the meeting from the speaker laptop.
 * Mute and do not display video from the speaker laptop.
 * Screen-share from the speaker laptop.
+* Unmute the lectern desktop.
 
 Only one Boston University Zoom Pro account should be needed for use by the moderator to start the meeting.
