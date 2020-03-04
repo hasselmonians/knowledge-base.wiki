@@ -9,6 +9,12 @@ Zoom also works via the browser on Firefox and Chrome/Chromium. It does *not* sc
 
 Official BU documentation can be seen at https://www.bu.edu/tech/services/cccs/conf/online/zoom/
 
+## Administrative Control
+
+The "host" of the meeting has control over many features of the meeting.
+They can mute and unmute.
+However, they are not able to initiate screen sharing from another computer.
+
 ## Logging into Zoom
 
 If you have a Boston University ID, then you have a Zoom account.
