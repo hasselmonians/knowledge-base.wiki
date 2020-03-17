@@ -2,6 +2,9 @@
 
 The following instructions will mount the `hasselmonians` project
 at `/mnt/hasselmonians`.
+These instructions are written for MacOS and GNU/Linux users.
+The best way to access the cluster on Windows is not by mounting it.
+Instead, you should use [SCC-OnDemand](https://github.com/hassselmonians/knowledge-base/wiki/SCC-OnDemand).
 
 To mount a GNU/Linux server, such as the shared computing cluster (SCC),
 first create a mount point:
@@ -35,6 +38,10 @@ CIFS is a dialect of SMB developed by Microsoft.
 Follow [these instructions](https://www.ibm.com/support/knowledgecenter/en/SS3FGX_1.0.7/deploy/mount_cifs_share_on_windows.html).
 
 The domain name is `ad`.
+
+### MacOS
+
+Follow [these instructions](https://www.serverlab.ca/tutorials/osx/administration-osx/connecting-to-cifs-shares-with-mac-osx/).
 
 ### GNU/Linux
 
