@@ -45,3 +45,17 @@ sudo ./anyconnect-linux64-4.7.01076-core-vpn-webdeploy-k9.sh
 ```
 
 The Cisco AnyConnect client will install and should be available from your launcher.
+
+## Using the VPN
+
+ Once you've launched the program, a small window should appear asking you for the address of the VPN server to which you wish to connect.
+ Please enter "vpn.bu.edu/2fa" without the quotation marks.
+ This should spawn a new window, with three fields: username, password, and second password.
+ The first field is your BU username, no "@bu.edu" needed.
+ The second field, password, is your Kerberos password.
+ The third field, second password, is how you indicate your preferred Duo interaction.
+ Duo is the name of the program used for authentication when you interact with BU works for things like time-off requests and salary statements.
+ If you normally receive push notifications to your smartphone, enter the word "push" in the second password field.
+ If you normally have Duo call you, use the word "phone" instead.
+ Once you've received and approved your Duo notification,
+ you should be connected to BU's VPN server.
