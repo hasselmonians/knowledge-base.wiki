@@ -54,7 +54,7 @@ The Cisco AnyConnect client will install and should be available from your launc
  The first field is your BU/Kerberos username (no "@bu.edu" needed).
  The second field, password, is your BU/Kerberos password.
  The third field, second password, is how you indicate your preferred Duo interaction.
- Duo is the name of the program used for authentication when you interact with BU works for things like time-off requests and salary statements.
+ Duo is the name of the program used for authentication.
  If you normally receive push notifications to your smartphone, enter the word "push" in the second password field.
  If you normally have Duo call you, use the word "phone" instead.
  Once you've received and approved your Duo notification,
