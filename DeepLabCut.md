@@ -65,6 +65,11 @@ module load cuda/10.0
 python -m deeplabcut
 ```
 
+### Known issues
+
+* DeepLabCut gets grumpy if it can't load a GUI.
+Maybe better to run it exclusively through SCC-OnDemand.
+
 
 <!-- > The GUI does not work on the cluster. The cluster should be used for performing training and using trained models, not for manual sorting using the GUI.
 
