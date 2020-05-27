@@ -62,6 +62,7 @@ To begin an interactive session:
 qrsh -l gpus=1 gpu_c=3.5
 module load anaconda3
 module load cuda/10.0
+python -m deeplabcut
 ```
 
 
