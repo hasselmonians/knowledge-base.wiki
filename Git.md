@@ -60,4 +60,4 @@ Branches are a way of keeping breaking changes to your code separate. Say you're
 You can use git from the command line (as shown above). Many text editors/interactive development environments (IDEs) have built-in graphical interfaces for using git (for example, [Atom](https://atom.io/) does). In addition, you can use [GitHub Desktop](https://desktop.github.com/) if you're on Windows and your code is on GitHub.
 
 ### Credit
-Thanks to [Rachel M. Carmena](https://rachelcarmena.github.io/2018/12/12/how-to-teach-git.html) for the figures.
+Figures by [Rachel M. Carmena](https://rachelcarmena.github.io/2018/12/12/how-to-teach-git.html).
