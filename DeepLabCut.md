@@ -11,6 +11,7 @@ Create an interactive desktop session with at least one GPU with compute 3.5 or 
 
 Alternatively, you can connect to the SCC via the terminal using X-forwarding,
 where `USERNAME` is your BU/Kerberos login name.
+On MacOS, use `ssh -Y` instead.
 
 ```bash
 ssh -X USERNAME@scc1.bu.edu
