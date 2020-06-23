@@ -1,5 +1,3 @@
-# DeepLabCut
-
 [DeepLabCut (DLC)](http://www.mousemotorlab.org/deeplabcut) is software written in Python that is designed to track animal movements from videos. It uses machine learning algorithms (using TensorFlow) to process the video and make high-definition predictions.
 
 ## Quickstart
