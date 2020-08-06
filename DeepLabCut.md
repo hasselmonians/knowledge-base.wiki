@@ -25,23 +25,64 @@ ssh -X USERNAME@scc1.bu.edu
 qrsh -l gpus=1 -l gpu_c=3.5
 ```
 ### 2. Load the correct modules
+
 In the terminal inside the desktop session, type the following commands,
 pressing `Enter` after each command.
-Creating the `conda` environment for DeepLabCut will take a little while.
 
 ```bash
 module load miniconda
-conda create  --name DLC-GPU-DC --file /projectnb/hasselmogrp/ahoyland/DLC-GPU-DC-spec.txt
+conda env list
+```
+
+If you see an option labeled, `DLC-GPU-DC`,
+type
+
+```bash
 conda activate DLC-GPU-DC
+```
+
+and continue to **Step 3**.
+Otherwise, continue to **First-time setup** below.
+
+
+#### First-time setup
+
+##### Use existing environment
+To use an existing `conda` environment for DeepLabCut,
+run the following command, then continue.
+
+```
+conda activate /projectnb/hasselmogrp/ahoyland/.conda/envs/DLC-GPU-DC
+```
+
+##### Create new environment
+To copy an environment for your own use,
+run the following command, then continue.
+Note that this will take a little while.
+DeepLabCut is about 5.7 GB and contains many small files.
+
+```
+cp -rfv /projectnb/hasselmogrp/ahoyland/.conda/envs/DLC-GPU-DC /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU-DC
+```
+
+Here, `[USERNAME]` is your BU username.
+The environment will be copied to within a subdirectory
+of that location.
+
+You will then need to activate the environment.
+
+```bash
+conda activate /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU-DC
+```
+
+### 3. Import deeplabcut
+
+Begin a `python` session:
+
+```bash
 python
 ```
 
-> **NOTE:** You only have to `create` the environment the *first time*.
-Every other time you use DeepLabCut after the first,
-you can just `activate` the environment.
-You still have to `module load miniconda` each time, however.
-
-### 3. Import deeplabcut
 In the Python prompt, type:
 
 ```python
