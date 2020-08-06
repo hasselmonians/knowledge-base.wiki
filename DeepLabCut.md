@@ -30,7 +30,7 @@ pressing `Enter` after each command.
 
 ```bash
 module load miniconda
-conda create  --name DLC-GPU-DC --file /projectnb/hasselmogrp/ahoyland/DLC-GPU-spec.txt
+conda create  --name DLC-GPU-DC --file /projectnb/hasselmogrp/ahoyland/DLC-GPU-DC-spec.txt
 conda activate DLC-GPU-DC
 python
 ```
