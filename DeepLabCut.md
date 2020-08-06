@@ -4,11 +4,14 @@
 
 You can use a pre-installed DeepLabCut environment to get started right away.
 
-1. Connect to the SCC via [SCC-OnDemand](https://github.com/hasselmonians/knowledge-base/wiki/SCC-OnDemand).
+### 1. Connect to the SCC
+
+#### Connecting to the SCC via [SCC-OnDemand](https://github.com/hasselmonians/knowledge-base/wiki/SCC-OnDemand).
 Create an interactive desktop session with at least one GPU with compute 3.5 or greater.
 
 ![](gfx/scc-ondemand-desktop-session-gpu.png)
 
+#### Connecting to the SCC via a terminal
 Alternatively, you can connect to the SCC via the terminal using X-forwarding,
 where `USERNAME` is your BU/Kerberos login name.
 On MacOS, use `ssh -Y` instead.
@@ -17,8 +20,8 @@ On MacOS, use `ssh -Y` instead.
 ssh -X USERNAME@scc1.bu.edu
 qrsh -l gpus=1 -l gpu_c=3.5
 ```
-
-2. In the terminal inside the desktop session, type the following commands,
+### 2. Load the correct modules
+In the terminal inside the desktop session, type the following commands,
 pressing `Enter` after each command.
 
 ```bash
@@ -27,7 +30,8 @@ conda activate DLC-GPU-DC
 python
 ```
 
-3. In the Python prompt, type:
+### 3. Import deeplabcut
+In the Python prompt, type:
 
 ```python
 import deeplabcut as dlc
