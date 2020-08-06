@@ -10,6 +10,8 @@ You can use a pre-installed DeepLabCut environment to get started right away.
 Create an interactive desktop session with at least one GPU with compute 3.5 or greater.
 To do this, go to `Interactive Apps > Desktop` from the drop-down menu on the top bar.
 Then, configure the options to look like the image below.
+You can adjust the number of hours you need and the number of CPU cores and GPUs.
+The final command indicates that you want a GPU of high enough quality to run DeepLabCut.
 
 ![](gfx/scc-ondemand-desktop-session-gpu.png)
 
