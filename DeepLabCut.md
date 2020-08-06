@@ -52,7 +52,7 @@ To use an existing `conda` environment for DeepLabCut,
 run the following command, then continue.
 
 ```bash
-conda activate /projectnb/hasselmogrp/ahoyland/.conda/envs/DLC-GPU-DC
+conda activate /projectnb/hasselmogrp/.conda/envs/DLC-GPU-DC
 ```
 
 ##### Create new environment
@@ -63,7 +63,7 @@ DeepLabCut is about 5.7 GB and contains many small files.
 
 ```bash
 mkdir -p /projectnb/hasselmogrp/[USERNAME]/.conda/envs
-cp -rfv /projectnb/hasselmogrp/ahoyland/.conda/envs/DLC-GPU-DC /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU-DC
+cp -rfv /projectnb/hasselmogrp/.conda/envs/DLC-GPU-DC /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU-DC
 ```
 
 Here, `[USERNAME]` is your BU username.
