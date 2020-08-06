@@ -27,6 +27,7 @@ qrsh -l gpus=1 -l gpu_c=3.5
 ### 2. Load the correct modules
 In the terminal inside the desktop session, type the following commands,
 pressing `Enter` after each command.
+Creating the `conda` environment for DeepLabCut will take a little while.
 
 ```bash
 module load miniconda
