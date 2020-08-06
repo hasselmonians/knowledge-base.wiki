@@ -30,9 +30,15 @@ pressing `Enter` after each command.
 
 ```bash
 module load miniconda
+conda create  --name DLC-GPU-DC --file /projectnb/hasselmogrp/ahoyland/DLC-GPU-spec.txt
 conda activate DLC-GPU-DC
 python
 ```
+
+> **NOTE:** You only have to `create` the environment the *first time*.
+Every other time you use DeepLabCut after the first,
+you can just `activate` the environment.
+You still have to `module load miniconda` each time, however.
 
 ### 3. Import deeplabcut
 In the Python prompt, type:
@@ -43,7 +49,7 @@ import deeplabcut as dlc
 
 Then wait for the package to import.
 
-4. When the prompt appears again, type:
+### 4. When the prompt appears again, type:
 
 ```python
 dlc.launch_dlc()
