@@ -91,7 +91,9 @@ import deeplabcut as dlc
 
 Then wait for the package to import.
 
-### 4. When the prompt appears again, type:
+### 4. Launch the GUI
+
+When the prompt appears again, type:
 
 ```python
 dlc.launch_dlc()
