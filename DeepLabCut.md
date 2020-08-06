@@ -11,7 +11,7 @@ Create an interactive desktop session with at least one GPU with compute 3.5 or 
 To do this, go to `Interactive Apps > Desktop` from the drop-down menu on the top bar.
 Then, configure the options to look like the image below.
 You can adjust the number of hours you need and the number of CPU cores and GPUs.
-The final command indicates that you want a GPU of high enough quality to run DeepLabCut.
+The final command, `-l gpu_c=3.5`, indicates that you want a GPU of high enough quality to run DeepLabCut.
 
 ![](gfx/scc-ondemand-desktop-session-gpu.png)
 
@@ -62,6 +62,7 @@ Note that this will take a little while.
 DeepLabCut is about 5.7 GB and contains many small files.
 
 ```bash
+mkdir -p /projectnb/hasselmogrp/[USERNAME]/.conda/envs
 cp -rfv /projectnb/hasselmogrp/ahoyland/.conda/envs/DLC-GPU-DC /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU-DC
 ```
 
