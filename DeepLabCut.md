@@ -62,8 +62,7 @@ Note that this will take a little while.
 DeepLabCut is about 5.7 GB and contains many small files.
 
 ```bash
-mkdir -p /projectnb/hasselmogrp/[USERNAME]/.conda/envs
-cp -rfv /projectnb/hasselmogrp/.conda/envs/DLC-GPU-DC /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU-DC
+conda create --prefix /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU --clone /projectnb/hasselmogrp/.conda/envs/DLC-GPU-DC
 ```
 
 Here, `[USERNAME]` is your BU username.
