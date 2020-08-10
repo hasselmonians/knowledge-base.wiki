@@ -47,19 +47,21 @@ Otherwise, continue to **First-time setup** below.
 
 #### First-time setup
 
-##### Use existing environment
+##### Use existing environment (easy)
 To use an existing `conda` environment for DeepLabCut,
 run the following command, then continue.
+This environment is kept up-to-date with the newest version of DeepLabCut
+and is best for users who don't need to edit DeepLabCut's code or add their own.
 
 ```bash
 conda activate /projectnb/hasselmogrp/.conda/envs/DLC-GPU-DC
 ```
 
-##### Create new environment
+##### Create new environment (advanced)
 To copy an environment for your own use,
 run the following command, then continue.
 Note that this will take a little while.
-DeepLabCut is about 5.7 GB and contains many small files.
+Use this method if you want to tweak DeepLabCut's core code or add your own custom scripts and modules.
 
 ```bash
 conda create -v --prefix /projectnb/hasselmogrp/[USERNAME]/.conda/envs/DLC-GPU --clone /projectnb/hasselmogrp/.conda/envs/DLC-GPU-DC
