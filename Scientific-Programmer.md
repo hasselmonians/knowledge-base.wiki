@@ -8,7 +8,7 @@
   * `hasselmounits@gmail.com` (Dropbox)
 * Get 'IT/Administrative' permissions on SCC from Bill Chapman
 * Get 'Owner' permissions for GitHub organization from Bill Chapman
-* Get swipe access for KCILSE from [Kevin Gonzales](mailto:kgonzales@bu.edu)
+* Get swipe access for KCILSE from [Kevin Gonzales](mailto:kgonzal@bu.edu)
 
 ## Software
 
